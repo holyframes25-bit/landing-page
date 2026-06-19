@@ -1,27 +1,34 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bebas_Neue, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-display",
+  weight: "400",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Emmanuel Innovations | Innovating E-commerce, One Brand at a Time",
+  title: "Emmanuel Innovations | E-commerce & Digital Commerce Agency",
   description:
-    "Emmanuel Innovations is a multi-brand e-commerce company dedicated to building and scaling innovative digital brands across diverse market segments.",
+    "Emmanuel Innovations helps businesses build and grow their online presence through modern e-commerce solutions. Shopify, WooCommerce, BigCommerce & custom development.",
   keywords: [
     "Emmanuel Innovations",
-    "E-commerce",
-    "HolyFrames",
-    "Multi-brand company",
-    "Digital brands",
+    "E-commerce agency",
+    "Shopify development",
+    "WooCommerce",
+    "BigCommerce",
   ],
   authors: [{ name: "Emmanuel Innovations" }],
   openGraph: {
     title: "Emmanuel Innovations",
-    description: "Innovating E-commerce, One Brand at a Time",
+    description: "Building Modern E-commerce Experiences",
     type: "website",
   },
 };
@@ -33,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${bebasNeue.variable} ${dmSans.variable} font-body antialiased`}>
         {children}
       </body>
     </html>

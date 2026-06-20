@@ -1,6 +1,8 @@
 import Image from "next/image";
 import EmmanuelLogo from "@/components/EmmanuelLogo";
+import FooterLogo3D from "@/components/FooterLogo3D";
 import PlatformLogos from "@/components/PlatformLogos";
+import StoreGrowthFooter from "@/components/StoreGrowthFooter";
 
 const services = [
   {
@@ -301,10 +303,10 @@ export default function Home() {
 
       <footer className="site-footer bg-void">
         <div className="container-main py-10">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <a href="#" className="site-logo" aria-label="Emmanuel Innovations home">
-              <EmmanuelLogo variant="footer" />
-            </a>
+          <StoreGrowthFooter />
+
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mt-10">
+            <FooterLogo3D />
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
               <a href="#services" className="nav-link text-[13px]">Services</a>
               <a href="#portfolio" className="nav-link text-[13px]">Portfolio</a>

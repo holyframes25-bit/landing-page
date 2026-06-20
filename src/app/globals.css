@@ -13,6 +13,8 @@
   --color-specter-lilac: #dedfee;
   --color-card-halo: #181826;
   --page-max: 1120px;
+  --logo-purple: #3b345e;
+  --logo-cyan: #7ac1c1;
 }
 
 @theme inline {
@@ -131,7 +133,8 @@ body {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  height: 80px;
+  --header-h: 62px;
+  height: var(--header-h);
   background: #ffffff;
   border-bottom: 1px solid #e8e8ec;
 }
@@ -145,25 +148,126 @@ body {
 }
 
 .site-logo {
-  display: block;
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
+  height: 100%;
   line-height: 0;
+  text-decoration: none;
+  color: inherit;
 }
 
-.site-header .site-logo img {
-  height: 52px;
+/* Emmanuel Innovations logo (SVG + type) */
+.emmanuel-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  height: var(--logo-height, calc(var(--header-h, 62px) - 4px));
+  color: var(--logo-purple);
+}
+
+.emmanuel-logo-mark {
+  display: block;
+  height: 100%;
   width: auto;
+  flex-shrink: 0;
+  shape-rendering: geometricPrecision;
+}
+
+.emmanuel-logo-mark .emmanuel-logo-cyan {
+  fill: var(--logo-cyan);
+}
+
+.emmanuel-logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--logo-word-gap);
+  flex-shrink: 0;
+  width: max-content;
+}
+
+.emmanuel-logo-emmanuel {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--logo-name-size);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.emmanuel-logo-subline {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--logo-rule-gap);
+}
+
+.emmanuel-logo-innovations {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: var(--logo-tag-size);
+  line-height: 1;
+}
+
+.emmanuel-logo-innovations span {
+  line-height: 1;
+}
+
+.emmanuel-logo-rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+}
+
+.emmanuel-logo--header {
+  height: calc(var(--header-h) * 0.5 - 2px);
+  --logo-gap: 5px;
+  --logo-word-gap: 2px;
+  --logo-rule-gap: 2px;
+  --logo-name-size: calc(var(--header-h) * 0.19);
+  --logo-tag-size: calc(var(--header-h) * 0.084);
 }
 
 @media (min-width: 640px) {
-  .site-header .site-logo img {
-    height: 58px;
+  .emmanuel-logo--header {
+    --logo-gap: 6px;
   }
 }
 
-.site-footer .site-logo img {
-  height: 40px;
-  width: auto;
+@media (min-width: 1024px) {
+  .emmanuel-logo--header {
+    --logo-gap: 6px;
+  }
+}
+
+.emmanuel-logo--footer {
+  --logo-height: 24px;
+  --logo-gap: 5px;
+  --logo-word-gap: 2px;
+  --logo-rule-gap: 1px;
+  --logo-name-size: 10px;
+  --logo-tag-size: 5px;
+  color: var(--color-carbon-vellum);
+}
+
+.site-header .site-logo {
+  align-items: center;
+}
+
+.site-header .btn {
+  height: 36px;
+  padding-inline: 18px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.site-footer .site-logo {
+  height: auto;
 }
 
 .site-header .nav-links {
@@ -496,6 +600,19 @@ body {
   gap: 12px;
 }
 
+.platform-tile-outer {
+  flex-shrink: 0;
+}
+
+.platform-tile-float {
+  will-change: transform;
+}
+
+.platform-tilt {
+  display: block;
+  transform-style: preserve-3d;
+}
+
 .platform-tile {
   display: flex;
   align-items: center;
@@ -503,16 +620,45 @@ body {
   height: 56px;
   min-width: 132px;
   padding-inline: 20px;
-  background: var(--color-graphite);
-  border: 1px solid var(--color-charcoal);
-  border-radius: 8px;
+  border-radius: 10px;
   text-decoration: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-card-halo) 88%, white 4%) 0%,
+      var(--color-graphite) 55%,
+      color-mix(in srgb, var(--color-void) 40%, var(--color-graphite)) 100%
+    );
+  border: 1px solid color-mix(in srgb, var(--color-twilight) 22%, var(--color-charcoal));
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 6%, transparent) inset,
+    0 8px 20px color-mix(in srgb, var(--color-void) 55%, transparent),
+    0 2px 6px color-mix(in srgb, black 35%, transparent);
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .platform-tile:hover {
-  border-color: color-mix(in srgb, var(--color-twilight) 55%, var(--color-charcoal));
-  background: var(--color-card-halo);
+  border-color: color-mix(in srgb, var(--color-iris-glow) 35%, var(--color-charcoal));
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 8%, transparent) inset,
+    0 14px 32px color-mix(in srgb, var(--color-iris-glow) 18%, transparent),
+    0 8px 16px color-mix(in srgb, var(--color-void) 65%, transparent);
+}
+
+.platform-tile-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(16px);
+  transition: transform 0.35s ease;
+  backface-visibility: hidden;
+}
+
+.platform-tile:hover .platform-tile-logo {
+  transform: translateZ(26px);
 }
 
 .platform-logo {
@@ -520,11 +666,28 @@ body {
   width: auto;
   max-width: 110px;
   object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
 .platform-logo--woo {
   height: 34px;
   max-width: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-tile-float {
+    will-change: auto;
+  }
+
+  .platform-tile,
+  .platform-tile-logo {
+    transition: none;
+  }
+
+  .platform-tile:hover .platform-tile-logo {
+    transform: none;
+  }
 }
 
 .section-header--single {

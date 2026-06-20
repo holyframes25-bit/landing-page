@@ -1,4 +1,5 @@
 import Image from "next/image";
+import EmmanuelLogo from "@/components/EmmanuelLogo";
 import PlatformLogos from "@/components/PlatformLogos";
 
 const services = [
@@ -89,13 +90,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container-main site-header-inner">
           <a href="#" className="site-logo" aria-label="Emmanuel Innovations home">
-            <Image
-              src="/emmanuel-innovations-logo.png"
-              alt="Emmanuel Innovations"
-              width={280}
-              height={66}
-              priority
-            />
+            <EmmanuelLogo variant="header" />
           </a>
 
           <nav className="nav-links" aria-label="Main navigation">
@@ -111,8 +106,8 @@ export default function Home() {
         </div>
       </header>
 
-      <main style={{ paddingTop: 80 }}>
-        <section className="section-pad border-b divider">
+      <main style={{ paddingTop: 62 }}>
+        <section className="section-pad">
           <div className="container-main">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
               <div className="lg:col-span-7 min-w-0">
@@ -133,13 +128,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-16 pt-10 border-t divider">
+            <div className="mt-16 pt-10">
               <PlatformLogos />
             </div>
           </div>
         </section>
 
-        <section id="services" className="section-pad border-b divider">
+        <section id="services" className="section-pad">
           <div className="container-main">
             <div className="section-header">
               <div className="section-header-title">
@@ -166,7 +161,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="solutions" className="section-pad border-b divider">
+        <section id="solutions" className="section-pad">
           <div className="container-main">
             <div className="section-header">
               <div className="section-header-title">
@@ -193,7 +188,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="portfolio" className="section-pad border-b divider">
+        <section id="portfolio" className="section-pad">
           <div className="container-main">
             <div className="section-header section-header--single">
               <div className="section-header-title">
@@ -304,16 +299,11 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer border-t divider bg-void">
+      <footer className="site-footer bg-void">
         <div className="container-main py-10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <a href="#" className="site-logo" aria-label="Emmanuel Innovations home">
-              <Image
-                src="/emmanuel-innovations-logo.png"
-                alt="Emmanuel Innovations"
-                width={240}
-                height={56}
-              />
+              <EmmanuelLogo variant="footer" />
             </a>
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
               <a href="#services" className="nav-link text-[13px]">Services</a>
@@ -322,7 +312,7 @@ export default function Home() {
               <a href="#contact" className="nav-link text-[13px]">Contact</a>
             </nav>
           </div>
-          <div className="mt-8 pt-6 border-t divider flex flex-col sm:flex-row sm:justify-between gap-2">
+          <div className="mt-8 pt-6 flex flex-col sm:flex-row sm:justify-between gap-2">
             <p className="text-meta text-[12px]">
               © {new Date().getFullYear()} Emmanuel Innovations. All rights reserved.
             </p>

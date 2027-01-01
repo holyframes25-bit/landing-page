@@ -1,337 +1,329 @@
-import Image from "next/image";
-import EmmanuelLogo from "@/components/EmmanuelLogo";
-import FooterLogo3D from "@/components/FooterLogo3D";
-import PlatformLogos from "@/components/PlatformLogos";
-import StoreGrowthFooter from "@/components/StoreGrowthFooter";
+import Image, { getImageProps } from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  CHALKY_PLAY,
+  CHAMPION_IOS,
+  CHAMPION_PLAY,
+  CONTACT_EMAIL,
+  PRAISELY_IOS,
+  PRAISELY_PLAY,
+  WHATSAPP,
+  reviews,
+} from "@/content/products";
+import { LogoMark } from "@/components/EmmanuelLogo";
 
-const services = [
+const nav = [
+  { href: "#products", label: "Products" },
+  { href: "#technology", label: "Technology" },
+  { href: "#reviews", label: "Reviews" },
+];
+
+const apps = [
   {
-    title: "Shopify Development",
-    description: "Custom Shopify stores built for performance, conversion, and growth.",
+    id: "bible-champion",
+    page: "/products/bible-champion",
+    name: "The Bible Champion",
+    label: "Bible | iOS + Android",
+    line: "Read the whole Bible, one day at a time.",
+    stat: "1,189",
+    unit: ["chapters, about", "10 minutes a day"],
+    icon: "/products/bible-champion/icon.png",
+    scene: "/home/dawn.jpg",
+    screen: { src: "/home/screen-bible-champion.jpg", height: 1381, alt: "The Bible Champion app, today’s reading and streak" },
+    stores: [
+      { label: "App Store", href: CHAMPION_IOS },
+      { label: "Google Play", href: CHAMPION_PLAY },
+    ],
   },
   {
-    title: "WooCommerce Development",
-    description: "Flexible WordPress e-commerce solutions tailored to your business.",
+    id: "praisely",
+    page: "/products/praisely",
+    name: "Praisely",
+    label: "Songbook | iOS + Android",
+    line: "Worship songs in your own language.",
+    stat: "500+",
+    unit: ["songs in", "8 languages"],
+    icon: "/products/praisely/icon.png",
+    scene: "/home/lavender.jpg",
+    screen: {
+      src: "/home/screen-praisely.jpg",
+      height: 1336,
+      alt: "Praisely app, Tamil lyrics with English letters below each line",
+    },
+    stores: [
+      { label: "App Store", href: PRAISELY_IOS },
+      { label: "Google Play", href: PRAISELY_PLAY },
+    ],
   },
   {
-    title: "BigCommerce Solutions",
-    description: "Scalable storefronts with enterprise-grade features and reliability.",
-  },
-  {
-    title: "Store Design & Branding",
-    description: "Modern UI/UX and brand identity that elevates your online presence.",
-  },
-  {
-    title: "Website Optimisation",
-    description: "Speed, SEO, and conversion improvements that drive measurable results.",
-  },
-  {
-    title: "Technical Support",
-    description: "Ongoing support to keep your store secure, updated, and running smoothly.",
+    id: "chalky",
+    name: "Chalky",
+    label: "Kids learning | Android",
+    line: "A slate for first letters, numbers and sums.",
+    stat: "30",
+    unit: ["languages", "to trace"],
+    icon: "/products/chalky/icon.png",
+    scene: "/home/meadow.jpg",
+    screen: { src: "/home/screen-chalky.jpg", height: 1391, alt: "Chalky app, tracing the letter A on a slate" },
+    stores: [{ label: "Google Play", href: CHALKY_PLAY }],
   },
 ];
 
-const capabilities = [
-  {
-    title: "Platform Migration",
-    tagline: "Move your store with confidence.",
-    description:
-      "We securely migrate products, customers, orders, and other data between platforms like Shopify, WooCommerce, and BigCommerce with minimal disruption.",
-  },
-  {
-    title: "Integrations & Automation",
-    tagline: "Keep your business connected.",
-    description:
-      "We integrate your online store with ERP, inventory, CRM, and other business tools to automate workflows and improve efficiency.",
-  },
-  {
-    title: "E-commerce Store Development",
-    tagline: "Launch a store built for growth.",
-    description:
-      "From modern storefronts to complete e-commerce solutions, we design and develop online stores that deliver seamless customer experiences.",
-  },
+const [champion, praisely, chalky] = apps;
+
+const frames = [
+  { src: "/products/holyframes/frame-1.jpg", alt: "Framed Joshua 1:9 print above a desk" },
+  { src: "/products/holyframes/frame-2.jpg", alt: "Framed Psalm 91:2 print" },
+  { src: "/products/holyframes/frame-4.jpg", alt: "Framed Isaiah 40:31 print" },
 ];
 
-const featuredWork = [
-  {
-    type: "project" as const,
-    name: "HolyFrames",
-    description:
-      "Premium e-commerce experience for a Christian lifestyle and gifting brand.",
-    services: ["Website Development", "E-commerce Solutions", "UI/UX Design"],
-    href: "https://holyframes.in",
-    logo: "/holyframes-logo-web.png",
-    cta: "View Project",
-    external: true,
-  },
-  {
-    type: "project" as const,
-    name: "Tiny Tags",
-    description:
-      "Custom online shopping experience designed for a growing retail business.",
-    services: ["E-commerce Development", "Store Optimisation", "Technical Support"],
-    href: "https://tinytags.in",
-    logo: null,
-    cta: "View Project",
-    external: true,
-  },
-  {
-    type: "cta" as const,
-    name: "Digital Commerce Solutions",
-    description:
-      "We're continually helping businesses establish and grow their online presence.",
-    href: "#contact",
-    cta: "Start Your Project",
-    external: false,
-  },
+const tech = [
+  { icon: "react", name: "React Native", use: "iOS + Android apps" },
+  { icon: "nextdotjs", name: "Next.js", use: "Websites" },
+  { icon: "swift", name: "Swift", use: "iOS widgets" },
+  { icon: "nestjs", name: "NestJS", use: "APIs" },
+  { icon: "shopify", name: "Shopify", use: "Online stores" },
+  { icon: "cloudflare", name: "Cloudflare", use: "Hosting" },
+  { icon: "expo", name: "Expo", use: "App releases" },
+  { icon: "postgresql", name: "PostgreSQL", use: "Data" },
 ];
+
+const Arrow = () => (
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
+  </svg>
+);
+
+function External({ href, glass, children }: { href: string; glass?: boolean; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`home-btn ${glass ? "home-btn--glass" : ""}`}>
+      {children} <Arrow />
+    </a>
+  );
+}
+
+function Phone({ screen, sizes, priority }: { screen: (typeof apps)[number]["screen"]; sizes: string; priority?: boolean }) {
+  return (
+    <div className="home-phone">
+      <Image
+        src={screen.src}
+        alt={screen.alt}
+        width={640}
+        height={screen.height}
+        quality={90}
+        sizes={sizes}
+        priority={priority}
+      />
+    </div>
+  );
+}
+
+function Scene({ src, className }: { src: string; className: string }) {
+  return (
+    <div className={`home-scene ${className}`} aria-hidden="true">
+      <Image src={src} alt="" fill sizes="100vw" />
+    </div>
+  );
+}
+
+function SectionHead({ label, title }: { label: string; title: string }) {
+  return (
+    <div className="home-head">
+      <p className="home-label home-label--dot">{label}</p>
+      <h2 className="home-h2">{title}</h2>
+    </div>
+  );
+}
+
+/** One download per device: the browser picks the phone or the desktop artwork. */
+function HeroScene() {
+  const common = { alt: "", sizes: "100vw", priority: true };
+  const desktop = getImageProps({ ...common, src: "/home/hero-desktop.jpg", width: 2000, height: 1180 }).props;
+  const phone = getImageProps({ ...common, src: "/home/hero-mobile.jpg", width: 860, height: 1900 }).props;
+  return (
+    <picture className="home-scene home-scene--hero">
+      <source media="(min-width: 900px)" srcSet={desktop.srcSet} sizes="100vw" />
+      <img {...phone} alt="" />
+    </picture>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="page-canvas min-h-screen">
-      <header className="site-header">
-        <div className="container-main site-header-inner">
-          <a href="#" className="site-logo" aria-label="Emmanuel Innovations home">
-            <EmmanuelLogo variant="header" />
+    <div className="home" id="top">
+      <header className="home-wrap home-header">
+        <div className="home-bar home-glass">
+          <a href="#top" className="home-logo" aria-label="Emmanuel Innovations home">
+            <LogoMark />
+            <span>
+              Emmanuel
+              <span>Innovations</span>
+            </span>
           </a>
-
-          <nav className="nav-links" aria-label="Main navigation">
-            <a href="#services" className="nav-link">Services</a>
-            <a href="#portfolio" className="nav-link">Portfolio</a>
-            <a href="#services" className="nav-link">About</a>
-            <a href="#contact" className="nav-link">Contact</a>
+          <nav className="home-nav" aria-label="Main">
+            {nav.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
           </nav>
-
-          <a href="#contact" className="btn btn-accent hidden sm:inline-flex">
-            Start Your Project
+          <a href="#contact" className="home-btn home-btn--small">
+            Get in touch
           </a>
         </div>
       </header>
-
-      <main style={{ paddingTop: 62 }}>
-        <section className="section-pad">
-          <div className="container-main">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
-              <div className="lg:col-span-7 min-w-0">
-                <p className="label mb-6">E-commerce &amp; Digital Commerce</p>
-                <h1 className="heading-display">
-                  Building modern e-commerce experiences
-                </h1>
-              </div>
-              <div className="lg:col-span-5">
-                <p className="text-body mb-6">
-                  We help businesses establish and grow their online presence through
-                  Shopify, WooCommerce, BigCommerce, and custom e-commerce solutions.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <a href="#portfolio" className="btn btn-accent">View Our Work</a>
-                  <a href="#contact" className="btn btn-outline">Contact Us</a>
-                </div>
+      <main>
+        <div className="home-hero">
+          <HeroScene />
+          <section className="home-wrap home-intro">
+            <div className="home-intro-copy">
+              <h1>
+                Building Technology With Purpose. <span>Creating Innovation With Impact.</span>
+              </h1>
+              <p>Creating innovative technology that inspires, connects, and makes a difference.</p>
+              <div className="home-actions">
+                <a href="#products" className="home-btn">
+                  See our apps
+                </a>
+                <a href="#contact" className="home-btn home-btn--glass home-btn--dark">
+                  Get in touch
+                </a>
               </div>
             </div>
-
-            <div className="mt-16 pt-10">
-              <PlatformLogos />
-            </div>
-          </div>
-        </section>
-
-        <section id="services" className="section-pad">
-          <div className="container-main">
-            <div className="section-header">
-              <div className="section-header-title">
-                <p className="label mb-4">What We Do</p>
-                <h2 className="heading-section">End-to-end digital commerce</h2>
+            <div className="home-stage">
+              <div className="home-side home-side--left">
+                <Phone screen={praisely.screen} sizes="230px" />
               </div>
-              <p className="text-body">
-                Emmanuel Innovations helps businesses establish and grow their online
-                presence. From store setup to ongoing optimisation, we provide the
-                technical and creative support needed to sell online with confidence.
-              </p>
-            </div>
-
-            <div className="services-grid">
-              {services.map((service) => (
-                <div key={service.title} className="service-cell">
-                  <h3 className="text-[15px] font-semibold text-carbon-vellum mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-meta">{service.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="solutions" className="section-pad">
-          <div className="container-main">
-            <div className="section-header">
-              <div className="section-header-title">
-                <p className="label mb-4">Connected Commerce</p>
-                <h2 className="heading-section">Build. Connect. Scale.</h2>
+              <div className="home-side home-side--right">
+                <Phone screen={chalky.screen} sizes="230px" />
               </div>
-              <p className="text-body">
-                We help businesses create connected e-commerce experiences by building
-                online stores, migrating platforms, and integrating essential business systems.
-              </p>
-            </div>
-
-            <div className="capabilities-grid">
-              {capabilities.map((item) => (
-                <div key={item.title} className="capability-cell">
-                  <h3 className="text-[15px] font-semibold text-carbon-vellum mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="capability-tagline">{item.tagline}</p>
-                  <p className="text-meta">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="portfolio" className="section-pad">
-          <div className="container-main">
-            <div className="section-header section-header--single">
-              <div className="section-header-title">
-                <h2 className="heading-section">Featured Work</h2>
-                <p className="text-body mt-4">
-                  A selection of businesses and digital commerce projects we&apos;ve helped
-                  bring online.
-                </p>
+              <div className="home-front">
+                <Phone screen={champion.screen} sizes="270px" priority />
               </div>
             </div>
+          </section>
+        </div>
 
-            <div className="portfolio-scroll-outer">
-              <div className="portfolio-track">
-                {featuredWork.map((item) => {
-                  const cardContent = (
-                    <>
-                      {item.type === "project" && item.logo ? (
-                        <Image
-                          src={item.logo}
-                          alt=""
-                          width={48}
-                          height={48}
-                          className="portfolio-card-logo"
-                        />
-                      ) : item.type === "project" ? (
-                        <div className="portfolio-card-icon" aria-hidden />
-                      ) : null}
-                      <h3 className="portfolio-card-title">{item.name}</h3>
-                      <p className="text-meta">{item.description}</p>
-                      {item.type === "project" && (
-                        <div className="portfolio-card-services">
-                          <p className="portfolio-services-label">Services</p>
-                          <ul className="portfolio-services-list">
-                            {item.services.map((service) => (
-                              <li key={service}>{service}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      <span className="label portfolio-card-action">{item.cta} →</span>
-                    </>
-                  );
-
-                  const cardClass =
-                    item.type === "cta"
-                      ? "portfolio-card portfolio-card--invite"
-                      : "portfolio-card";
-
-                  if (item.external) {
-                    return (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cardClass}
-                      >
-                        {cardContent}
-                      </a>
-                    );
-                  }
-
-                  return (
-                    <a key={item.name} href={item.href} className={cardClass}>
-                      {cardContent}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="section-pad">
-          <div className="container-main">
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5 min-w-0">
-                <p className="label mb-4">Get in Touch</p>
-                <h2 className="heading-section mb-4">Start your project</h2>
-                <p className="text-body">
-                  Tell us about your business and we will respond within one business day.
-                </p>
-              </div>
-              <div className="lg:col-span-5 lg:col-start-8">
-                <div className="surface-card-halo p-8">
-                  <p className="text-meta mb-2">Email</p>
-                  <a
-                    href="mailto:contact@emmanuelinnovations.com"
-                    className="text-[16px] font-medium text-iris-glow hover:underline underline-offset-4 break-all"
-                  >
-                    contact@emmanuelinnovations.com
-                  </a>
-                  <p className="text-meta mt-6">
-                    WhatsApp:{" "}
-                    <a
-                      href="https://wa.me/918431503996"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ash hover:text-carbon-vellum transition-colors"
-                    >
-                      +91 84315 03996
-                    </a>
+        <section id="products" className="home-wrap home-products">
+          <SectionHead label="Products" title="Products we built" />
+          {apps.map((app) => (
+            <article key={app.id} id={app.id} className="home-product">
+              <Scene src={app.scene} className={`home-scene--${app.id}`} />
+              <div className="home-product-row">
+                <Phone screen={app.screen} sizes="286px" />
+                <div className="home-panel home-glass">
+                  <div className="home-panel-top">
+                    <Image src={app.icon} alt="" width={40} height={40} />
+                    <p className="home-label">{app.label}</p>
+                  </div>
+                  <h3>{app.page ? <Link href={app.page}>{app.name}</Link> : app.name}</h3>
+                  <p className="home-line">{app.line}</p>
+                  <p className="home-stat">
+                    <b>{app.stat}</b>
+                    <span>
+                      {app.unit[0]}
+                      <br />
+                      {app.unit[1]}
+                    </span>
                   </p>
+                  <div className="home-actions home-actions--stores">
+                    {app.stores.map((s, i) => (
+                      <External key={s.label} href={s.href} glass={i > 0}>
+                        {s.label}
+                      </External>
+                    ))}
+                  </div>
                 </div>
               </div>
+            </article>
+          ))}
+          <article id="holyframes" className="home-store">
+            <div className="home-store-photos">
+              {frames.map((f) => (
+                <Image key={f.src} src={f.src} alt={f.alt} width={640} height={896} sizes="(min-width: 900px) 427px, 100vw" />
+              ))}
+            </div>
+            <div className="home-store-bar home-glass">
+              <div>
+                <p className="home-label">Shopify store</p>
+                <h3>
+                  <Link href="/products/holyframes">HolyFrames</Link>
+                </h3>
+              </div>
+              <External href="https://holyframes.in">Visit store</External>
+            </div>
+          </article>
+        </section>
+
+        <section id="technology" className="home-section">
+          <Scene src="/home/meadow.jpg" className="home-scene--technology" />
+          <div className="home-wrap home-section-body">
+            <SectionHead label="Technology" title="What we build with" />
+            <ul className="home-tech">
+              {tech.map((t) => (
+                <li key={t.name} className="home-glass">
+                  <Image src={`/logos/tech/${t.icon}.svg`} alt="" width={32} height={32} />
+                  <div>
+                    {t.name}
+                    <span className="home-label">{t.use}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="reviews" className="home-section">
+          <Scene src="/home/lavender.jpg" className="home-scene--reviews" />
+          <div className="home-wrap home-section-body">
+            <SectionHead label="Testimonials" title="What people say" />
+            <div className="home-quotes" tabIndex={0} role="group" aria-label="Customer reviews">
+              {reviews.map((r) => (
+                <figure key={r.author} className="home-glass">
+                  <blockquote>“{r.excerpt}”</blockquote>
+                  <figcaption>
+                    {r.author}
+                    <span className="home-label">{r.source.replace(" · ", " | ")}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
-      </main>
 
-      <footer className="site-footer bg-void">
-        <div className="container-main py-10">
-          <StoreGrowthFooter />
-
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mt-10">
-            <FooterLogo3D />
-            <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
-              <a href="#services" className="nav-link text-[13px]">Services</a>
-              <a href="#portfolio" className="nav-link text-[13px]">Portfolio</a>
-              <a href="#services" className="nav-link text-[13px]">About</a>
-              <a href="#contact" className="nav-link text-[13px]">Contact</a>
-            </nav>
-          </div>
-          <div className="mt-8 pt-6 flex flex-col sm:flex-row sm:justify-between gap-2">
-            <p className="text-meta text-[12px]">
-              © {new Date().getFullYear()} Emmanuel Innovations. All rights reserved.
-            </p>
-            <p className="text-meta text-[12px]">
-              Site by{" "}
-              <a
-                href="https://infini8tystudio.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ash hover:text-carbon-vellum transition-colors"
-              >
-                Infini8ty Studio
-              </a>
-            </p>
+        <div id="contact" className="home-section">
+          <Scene src="/home/dawn.jpg" className="home-scene--contact" />
+          <div className="home-wrap home-contact">
+            <section className="home-contact-panel home-glass">
+              <div>
+                <h2 className="home-h2">
+                  Have an Idea? <span>Let’s Bring It to Life.</span>
+                </h2>
+                <p>From concept to creation, we’re here to turn your ideas into innovative digital experiences.</p>
+              </div>
+              <div className="home-actions">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="home-btn">
+                  Let’s Talk
+                </a>
+                <External href={WHATSAPP.href} glass>
+                  WhatsApp
+                </External>
+              </div>
+            </section>
+            <footer className="home-footer">
+              <p className="home-label">© {new Date().getFullYear()} Emmanuel Innovations</p>
+              <nav aria-label="Footer">
+                {nav.map((l) => (
+                  <a key={l.href} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            </footer>
           </div>
         </div>
-      </footer>
+      </main>
     </div>
   );
 }

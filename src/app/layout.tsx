@@ -1,46 +1,45 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, DM_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const bebasNeue = Bebas_Neue({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: "400",
+  variable: "--font-sans",
 });
 
-const dmSans = DM_Sans({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Emmanuel Innovations | E-commerce & Digital Commerce Agency",
+  metadataBase: new URL("https://emmanuelinnovations.com"),
+  title: {
+    default: "Emmanuel Innovations | Building Technology With Purpose",
+    template: "%s · Emmanuel Innovations",
+  },
   description:
-    "Emmanuel Innovations helps businesses build and grow their online presence through modern e-commerce solutions. Shopify, WooCommerce, BigCommerce & custom development.",
+    "Creating innovative technology that inspires, connects, and makes a difference. Makers of The Bible Champion, Praisely, Chalky and HolyFrames.",
   keywords: [
     "Emmanuel Innovations",
-    "E-commerce agency",
-    "Shopify development",
-    "WooCommerce",
-    "BigCommerce",
+    "Praisely",
+    "The Bible Champion",
+    "Chalky",
+    "HolyFrames",
+    "Christian songbook app",
+    "Bible reading app",
   ],
-  authors: [{ name: "Emmanuel Innovations" }],
   openGraph: {
     title: "Emmanuel Innovations",
-    description: "Building Modern E-commerce Experiences",
+    description: "Creating innovative technology that inspires, connects, and makes a difference.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${bebasNeue.variable} ${dmSans.variable} font-body antialiased`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
         {children}
       </body>
     </html>
